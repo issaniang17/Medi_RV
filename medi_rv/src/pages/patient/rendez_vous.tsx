@@ -1,156 +1,149 @@
-import {
-  CalendarCheck,
-  CalendarClock,
-  CalendarX,
-  CircleCheckBig,
-  Search,
-} from "lucide-react";
+﻿import { CalendarCheck, CalendarClock, CalendarX, CircleCheckBig, Search } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { toast } from "sonner";
 import CardRv from "../../components/patients/cardRvStats";
-import LinkBtn from "../../components/linkBtn";
-import { patientRV, statusStyle } from "../../constante";
 import RvCard from "../../components/patients/rvCard";
-import { useState } from "react";
-import type { rvDetail } from "../../types/rvDetail";
-import DetailOneRv from "../../components/detailOneRv";
-import { useBodyScrollLock } from "../../hooks/useBodyScrollLock";
+import { useAuth } from "../../context/useAuth";
+import { appointmentService } from "../../services/appointment.service";
+import { ApiError, toApiError } from "../../services/api";
+import { doctorService } from "../../services/doctor.service";
+import { serviceService } from "../../services/service.service";
+import type { Appointment, PatientAppointment } from "../../types/appointment";
+import type { DoctorService, PublicDoctor } from "../../types/doctor";
+
+async function loadAppointmentsWithDetails(): Promise<PatientAppointment[]> {
+  const appointments = await appointmentService.getMine();
+  const doctorIds = [...new Set(appointments.map((appointment) => appointment.doctorId))];
+  const serviceIds = [...new Set(appointments.map((appointment) => appointment.serviceId))];
+  const [doctorEntries, serviceEntries] = await Promise.all([
+    Promise.all(doctorIds.map(async (id): Promise<[string, PublicDoctor | null]> => {
+      try { return [id, await doctorService.getPublicDoctor(id)]; }
+      catch { return [id, null]; }
+    })),
+    Promise.all(serviceIds.map(async (id): Promise<[string, DoctorService | null]> => {
+      try { return [id, await serviceService.getPublicService(id)]; }
+      catch { return [id, null]; }
+    })),
+  ]);
+  const doctors = new Map(doctorEntries);
+  const services = new Map(serviceEntries);
+  return appointments.map((appointment) => ({
+    ...appointment,
+    doctor: doctors.get(appointment.doctorId) ?? null,
+    service: services.get(appointment.serviceId) ?? null,
+  }));
+}
 
 const RendezVous = () => {
-  const [styleStatus, setStyleStatus] = useState<{
-    status: string;
-    style: string;
-  }>({ status: "", style: "" });
-  const [viewRvDetail, setViewRvDetail] = useState(false);
-  const [rv, setRv] = useState<rvDetail[]>(patientRV);
-  const [rvInfo, setRvInfo] = useState<rvDetail>({
-    date: "",
-    drImage: "",
-    firstName: "",
-    heure: "",
-    id: 0,
-    lastName: "",
-    lieu: "",
-    speciality: "",
-    status: "",
-  });
-  useBodyScrollLock(viewRvDetail);
+  const { user } = useAuth();
+  const [loadState, setLoadState] = useState<
+    | { key: string; status: "loaded"; appointments: PatientAppointment[] }
+    | { key: string; status: "error"; error: ApiError }
+    | null
+  >(null);
+  const [refreshCount, setRefreshCount] = useState(0);
+  const [retryCount, setRetryCount] = useState(0);
+  const [cancellingId, setCancellingId] = useState<string | null>(null);
+  const [cancelErrors, setCancelErrors] = useState<Record<string, string>>({});
+  const requestKey = `${refreshCount}:${retryCount}`;
 
-  const handleViewDetail = () => {
-    setViewRvDetail(!viewRvDetail);
-  };
-  const handleReject = (id: number) => {
-    const oneRv = rv.find((rv) => rv.id === id);
-    if (!oneRv) {
-      return null;
-    }
-    const updateStatus = { ...oneRv, status: "rejected" };
-    setRvInfo(updateStatus);
-    setRv(rv.map((prev) => (prev.id === id ? updateStatus : prev)));
-  };
-  const handleViewRv = (id: number) => {
-    const oneRv = rv.find((rv) => rv.id === id);
-    if (!oneRv) {
-      return null;
-    }
-    setRvInfo(oneRv);
+  useEffect(() => {
+    let isCurrent = true;
+    void loadAppointmentsWithDetails()
+      .then((appointments) => {
+        if (isCurrent) setLoadState({ key: requestKey, status: "loaded", appointments });
+      })
+      .catch((error: unknown) => {
+        if (isCurrent) setLoadState({ key: requestKey, status: "error", error: toApiError(error) });
+      });
+    return () => { isCurrent = false; };
+  }, [requestKey]);
 
-    setStyleStatus({
-      status: oneRv.status,
-      style: statusStyle.filter((item) => item.status === oneRv.status)[0]
-        .style,
-    });
-    handleViewDetail();
+  const appointments = loadState?.key === requestKey && loadState.status === "loaded"
+    ? loadState.appointments
+    : null;
+  const listError = loadState?.key === requestKey && loadState.status === "error"
+    ? loadState.error
+    : null;
+
+  const handleCancel = async (id: string) => {
+    const appointment = appointments?.find((item) => item.id === id);
+    if (!appointment || cancellingId) return;
+    const confirmed = window.confirm(
+      `Voulez-vous vraiment annuler ce rendez-vous du ${appointment.date} à ${appointment.startTime} ?`,
+    );
+    if (!confirmed) return;
+
+    setCancellingId(id);
+    setCancelErrors((current) => ({ ...current, [id]: "" }));
+    try {
+      await appointmentService.cancel(id);
+      toast.success("Le rendez-vous a été annulé.");
+      setRefreshCount((count) => count + 1);
+    } catch (error) {
+      const apiError = toApiError(error);
+      setCancelErrors((current) => ({
+        ...current,
+        [id]: apiError.status === 409
+          ? apiError.message
+          : "L’annulation a échoué. Réessayez ou actualisez la liste.",
+      }));
+    } finally {
+      setCancellingId(null);
+    }
   };
+
+  if (user?.role !== "patient") {
+    return <div className="p-8 text-center">Cette page est réservée aux patients.</div>;
+  }
+
+  const count = (status: Appointment["status"]) => appointments?.filter((item) => item.status === status).length ?? 0;
+  const cancellationCount = count("cancelled") + count("rejected");
+
   return (
-    <div className="grid gap-5 py-10">
-      <div className="flex flex-col gap-3 md:flex-row md:justify-between px-6 py-3">
-        <div className="flex flex-col space-y-3">
-          <h2 className="font-black text-3xl">Mes rendez-vous</h2>
-          <p className="text-gray-500">
-            Retrouvez et gérez l’ensemble de vos consultations médicales.
-          </p>
+    <main className="grid gap-5 py-10">
+      <header className="flex flex-col gap-3 px-6 py-3 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-3">
+          <h1 className="text-3xl font-black">Mes rendez-vous</h1>
+          <p className="text-gray-500">Retrouvez et gérez l’ensemble de vos consultations médicales.</p>
         </div>
-        <div className="flex items-end">
-          <LinkBtn
-            icon={<Search />}
-            name="Trouver un médecin"
-            url="/doctors"
-            style="bg-[#0B6B78] w-full text-white"
-          />
+        <Link to="/doctors" className="inline-flex items-center gap-2 rounded-lg bg-[#0B6B78] px-4 py-3 font-semibold text-white">
+          <Search size={18} /> Trouver un médecin
+        </Link>
+      </header>
+
+      {appointments && (
+        <div className="grid grid-cols-2 gap-4 px-6 py-4 lg:grid-cols-4">
+          <CardRv cardStyle="bg-white" icon={CalendarCheck} stats={count("accepted")} styleIcon="bg-[#E0F2F4] text-[#0B6B78]" title="Acceptés" positionParagraphe="flex-col-reverse flex" />
+          <CardRv cardStyle="bg-white" icon={CalendarClock} stats={count("pending")} styleIcon="bg-[#FFFBEB] text-[#BB4D00]" title="En attente" positionParagraphe="flex-col-reverse flex" />
+          <CardRv cardStyle="bg-white" icon={CircleCheckBig} stats={count("completed")} styleIcon="bg-[#ECFDF5] text-[#007A55]" title="Terminés" positionParagraphe="flex-col-reverse flex" />
+          <CardRv cardStyle="bg-white" icon={CalendarX} stats={cancellationCount} styleIcon="bg-[#FCF4F4] text-[#C8332B]" title="Annulés / refusés" positionParagraphe="flex-col-reverse flex" />
         </div>
-      </div>
-      <div className="grid grid-cols-2 gap-4 px-6 py-8">
-        <CardRv
-          cardStyle="bg-white"
-          icon={CalendarCheck}
-          stats={2}
-          styleIcon="bg-[#E0F2F4] text-[#0B6B78]"
-          title="À venir"
-          key={"a-venir"}
-          positionParagraphe="flex-col-reverse flex"
-        />
-        <CardRv
-          cardStyle="bg-white"
-          icon={CalendarClock}
-          stats={4}
-          styleIcon="bg-[#FFFBEB] text-[#BB4D00]"
-          title="En attente"
-          key={"en-attente"}
-          positionParagraphe="flex-col-reverse flex"
-        />
-        <CardRv
-          cardStyle="bg-white"
-          icon={CircleCheckBig}
-          stats={3}
-          styleIcon="bg-[#ECFDF5] text-[#007A55]"
-          title="Terminé"
-          key={"terminé"}
-          positionParagraphe="flex-col-reverse flex"
-        />
-        <CardRv
-          cardStyle="bg-white"
-          icon={CalendarX}
-          stats={1}
-          styleIcon="bg-[#FCF4F4] text-[#C8332B]"
-          title="Annulé"
-          key={"annulé"}
-          positionParagraphe="flex-col-reverse flex"
-        />
-      </div>
-      <div className="flex flex-col gap-5 px-6 md:px-8  py-8 md:py-12">
-        {rv.map((item, index) => (
-          <RvCard
-            date={item.date}
-            drImage={item.drImage}
-            firstName={item.firstName}
-            lastName={item.lastName}
-            heure={item.heure}
-            id={item.id}
-            lieu={item.lieu}
-            speciality={item.speciality}
-            status={item.status}
-            annuler={handleReject}
-            detail={handleViewRv}
-            key={index}
-          />
-        ))}
-      </div>
-      {viewRvDetail && (
-        <DetailOneRv
-          date={rvInfo.date}
-          firstName={rvInfo.firstName}
-          heure={rvInfo.heure}
-          id={rvInfo.id}
-          lastName={rvInfo.lastName}
-          lieu={rvInfo.lieu}
-          speciality={rvInfo.speciality}
-          motif="Douleur"
-          status={rvInfo.status}
-          style={styleStatus.style}
-          image={rvInfo.drImage}
-          viewDetail={handleViewRv}
-        />
       )}
-    </div>
+
+      {!appointments && !listError && <p className="px-6 py-10 text-center text-gray-600" role="status" aria-live="polite">Chargement de vos rendez-vous…</p>}
+      {listError && (
+        <div className="mx-6 rounded-xl border border-red-200 bg-red-50 p-5 text-red-800" role="alert">
+          <p>Impossible de charger vos rendez-vous.</p>
+          <button className="mt-2 underline" type="button" onClick={() => setRetryCount((count) => count + 1)}>Réessayer</button>
+        </div>
+      )}
+      {appointments?.length === 0 && <p className="mx-6 rounded-xl bg-white p-8 text-center text-gray-600" role="status">Vous n’avez pas encore de rendez-vous. <Link className="text-[#0B6B78] underline" to="/doctors">Rechercher un médecin</Link>.</p>}
+      {appointments && appointments.length > 0 && (
+        <section className="flex flex-col gap-5 px-6 py-8 md:px-8 md:py-12" aria-label="Liste de mes rendez-vous">
+          {appointments.map((appointment) => (
+            <RvCard
+              key={appointment.id}
+              appointment={appointment}
+              isCancelling={cancellingId === appointment.id}
+              cancelError={cancelErrors[appointment.id]}
+              onCancel={handleCancel}
+            />
+          ))}
+        </section>
+      )}
+    </main>
   );
 };
 

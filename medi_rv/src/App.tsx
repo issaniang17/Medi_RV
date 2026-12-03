@@ -13,6 +13,7 @@ import DoctorRegister from "./pages/doctor/doctorRegister";
 import PatientDashboard from "./dashboard/patientDashboard";
 import Acceuil from "./pages/patient/acceuil";
 import RendezVous from "./pages/patient/rendez_vous";
+import BookAppointment from "./pages/patient/bookAppointment";
 import Profil from "./pages/patient/profil";
 import DoctorDashboard from "./pages/doctor/doctorDashboard";
 import ViewAll from "./pages/doctor/viewAll";
@@ -51,6 +52,7 @@ const App = () => {
             <Route index element={<Navigate to="accueil" replace />} />
             <Route path="accueil" element={<Acceuil />} />
             <Route path="appointments" element={<RendezVous />} />
+            <Route path="book/:doctorId" element={<BookAppointment />} />
             <Route path="profil" element={<Profil />} />
           </Route>
         </Route>

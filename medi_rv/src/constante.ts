@@ -196,7 +196,7 @@ export const footerLink = {
   plateforme: [
     { url: "/", nom: "Acceuil" },
     { url: "/doctors", nom: "Trouver un médecin" },
-    { url: "/appointments", nom: "Prendre rendez-vous" },
+    { url: "/doctors", nom: "Prendre rendez-vous" },
     { url: "/auth/me", nom: "Mon compte" },
   ],
   specialites: [

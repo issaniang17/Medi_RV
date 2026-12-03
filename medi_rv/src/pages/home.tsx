@@ -19,7 +19,7 @@ const Home = () => {
         <SearchDoctor/>
       </div>
       <div className="flex flex-col md:flex-row gap-3 md:w-1/2 px-8 mb-3">
-        <LinkBtn  name="Prendre rendez-vous" icon={<Calendar/>} url="/appointments" style="bg-[#E07B39] hover:bg-[#c65a13]" key={`rendez-vous`}/>
+        <LinkBtn  name="Prendre rendez-vous" icon={<Calendar/>} url="/doctors" style="bg-[#E07B39] hover:bg-[#c65a13]" key={`rendez-vous`}/>
         <LinkBtn  name="Trouver un médecin" icon={<ArrowRight/>} url="/doctors" style="bg-[#0B6370] flex-row-reverse hover:bg-[#064650]" key={`medecin`}/>
       </div>
       <Specialities/>
