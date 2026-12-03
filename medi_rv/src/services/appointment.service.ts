@@ -27,6 +27,33 @@ export const appointmentService = {
     return response.data;
   },
 
+  async getForDoctor(): Promise<Appointment[]> {
+    const response = await api.get<Appointment[]>("/doctors/me/appointments");
+    return response.data;
+  },
+
+  async accept(appointmentId: string): Promise<Appointment> {
+    const response = await api.patch<Appointment>(
+      `/appointments/${encodeURIComponent(appointmentId)}/accept`,
+    );
+    return response.data;
+  },
+
+  async reject(appointmentId: string): Promise<Appointment> {
+    const response = await api.patch<Appointment>(
+      `/appointments/${encodeURIComponent(appointmentId)}/reject`,
+      {},
+    );
+    return response.data;
+  },
+
+  async complete(appointmentId: string): Promise<Appointment> {
+    const response = await api.patch<Appointment>(
+      `/appointments/${encodeURIComponent(appointmentId)}/complete`,
+    );
+    return response.data;
+  },
+
   async cancel(appointmentId: string): Promise<Appointment> {
     const response = await api.patch<Appointment>(
       `/appointments/${encodeURIComponent(appointmentId)}/cancel`,

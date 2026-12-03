@@ -34,7 +34,6 @@ import { FaFacebookF, FaLinkedinIn } from "react-icons/fa";
 import { BsInstagram, BsTwitter } from "react-icons/bs";
 import type { navPatient } from "./types/patientNav";
 import type { rvDetail } from "./types/rvDetail";
-import type { doctorCreneau } from "./types/crenauxDoctor";
 import type { cardAdminProps } from "./types/cardAdmin"; 
 
 export const navbar: navbarItems[] = [
@@ -374,79 +373,11 @@ export const doctorNav: navPatient[] = [
 
 export const filtreDoctorNav: { url: string; name: string }[] = [
   { name: "Tous", url: "/doctor/dashboard/appointments/all" },
-  { name: "En attente", url: "pending" },
-  { name: "Acceptés", url: "accepted" },
-  { name: "Annulé", url: "rejected" },
-  { name: "Terminés", url: "cancelled" },
-];
-
-export const doctorCreneaux: doctorCreneau[] = [
-  {
-    id: 1,
-    day: "Lundi",
-    availability: [{ id: 1, start: "08:00", end: "09:00" }],
-  },
-  {
-    id: 2,
-    day: "Mardi",
-    availability: [{ id: 1, start: "08:00", end: "09:00" }],
-  },
-  {
-    id: 3,
-    day: "Mercredi",
-    availability: [{ id: 1, start: "08:00", end: "09:00" }],
-  },
-  {
-    id: 4,
-    day: "Jeudi",
-    availability: [
-      { id: 1, start: "08:00", end: "09:00" },
-      { id: 2, start: "10:00", end: "12:00" },
-    ],
-  },
-  {
-    id: 5,
-    day: "Vendredi",
-    availability: [{ id: 1, start: "08:00", end: "11:00" }],
-  },
-  {
-    id: 6,
-    day: "Samedi",
-    availability: [{ id: 1, start: "08:00", end: "12:00" }],
-  },
-  { id: 7, day: "Dimanche" },
-];
-
-export const heureDisponible: string[] = [
-  "08:00",
-  "08:30",
-  "09:00",
-  "09:30",
-  "10:00",
-  "10:30",
-  "11:00",
-  "11:30",
-  "12:00",
-  "12:30",
-  "13:00",
-  "13:30",
-  "14:00",
-  "14:30",
-  "15:00",
-  "15:30",
-  "16:00",
-  "16:30",
-  "17:00",
-  "17:30",
-];
-export const dayofWeek = [
-  "Lundi",
-  "Mardi",
-  "Mercredi",
-  "Jeudi",
-  "Vendredi",
-  "Samedi",
-  "Dimanche",
+  { name: "En attente", url: "/doctor/dashboard/appointments/pending" },
+  { name: "Acceptés", url: "/doctor/dashboard/appointments/accepted" },
+  { name: "Terminés", url: "/doctor/dashboard/appointments/completed" },
+  { name: "Refusés", url: "/doctor/dashboard/appointments/rejected" },
+  { name: "Annulés", url: "/doctor/dashboard/appointments/cancelled" },
 ];
 
 export const adminNav: navPatient[] = [
