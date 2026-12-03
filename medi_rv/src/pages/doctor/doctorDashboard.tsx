@@ -7,6 +7,7 @@ import type { DoctorProfile } from "../../types/doctor";
 import { ApiError, toApiError } from "../../services/api";
 import { doctorService } from "../../services/doctor.service";
 import { useAuth } from "../../context/useAuth";
+import { useBodyScrollLock } from "../../hooks/useBodyScrollLock";
 import LogoutButton from "../../components/auth/LogoutButton";
 
 type DoctorProfileState =
@@ -28,6 +29,7 @@ function getProfileErrorMessage(error: ApiError): string {
 
 const DoctorDashboard = () => {
   const [viewSidebar, setViewSidebar] = useState(false);
+  useBodyScrollLock(viewSidebar);
   const { user, isLoading } = useAuth();
   const [profileState, setProfileState] =
     useState<DoctorProfileState | null>(null);
@@ -73,11 +75,6 @@ const DoctorDashboard = () => {
 
   const handleSidebarView = () => {
     setViewSidebar(!viewSidebar);
-    if (!viewSidebar) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "auto";
-    }
   };
 
   if (isLoading) {

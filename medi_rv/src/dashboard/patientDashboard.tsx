@@ -5,10 +5,12 @@ import { useState } from "react";
 import { patientNavigation } from "../constante";
 import InitialName from "../components/initialName";
 import { useAuth } from "../context/useAuth";
+import { useBodyScrollLock } from "../hooks/useBodyScrollLock";
 
 const PatientDashboard = () => {
   const { user, isLoading } = useAuth();
   const [viewSidebar, setViewSidebar] = useState(false);
+  useBodyScrollLock(viewSidebar);
 
   if (isLoading) {
     return (
@@ -22,11 +24,6 @@ const PatientDashboard = () => {
 
   const handleSidebarView = () => {
     setViewSidebar(!viewSidebar);
-    if (!viewSidebar) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "auto";
-    }
   };
   return (
     <div className="bg-[#F4F7F9]">

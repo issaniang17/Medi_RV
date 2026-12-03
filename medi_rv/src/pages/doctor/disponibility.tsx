@@ -4,6 +4,7 @@ import DisponibilityCard from "./disponibilityCard";
 import type { doctorCreneau } from "../../types/crenauxDoctor";
 import UpdateCreneau from "./updateCrenau";
 import AddCreneau from "./addCreneau";
+import { useBodyScrollLock } from "../../hooks/useBodyScrollLock";
 
 const Disponibility = () => {
   const [creneau, setCreneau] = useState<doctorCreneau[]>(doctorCreneaux);
@@ -14,22 +15,13 @@ const Disponibility = () => {
     id: 0,
     availability: [],
   });
+  useBodyScrollLock(updateCreneau || addCreneau);
 
   const handleViewCard = () => {
     setUpdateCreneau(!updateCreneau);
-    if (!updateCreneau) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "scroll";
-    }
   };
-    const handleViewAddCard = () => {
+  const handleViewAddCard = () => {
     setAddCreneau(!addCreneau);
-    if (!addCreneau) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "scroll";
-    }
   };
 
   const handleDelete = (id: number, dispoId: number) => {

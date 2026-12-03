@@ -5,6 +5,7 @@ import type { rvDetail } from "../../types/rvDetail";
 import DoctorRvCard from "../../components/doctor/acceptedRvCard";
 import { toast } from "sonner";
 import DetailOneRv from "../../components/detailOneRv";
+import { useBodyScrollLock } from "../../hooks/useBodyScrollLock";
 
 const FiltreRv = () => {
   const { slug } = useParams();
@@ -26,6 +27,7 @@ const FiltreRv = () => {
     status: string;
     style: string;
   }>({ status: "", style: "" });
+  useBodyScrollLock(viewDetail);
 
   useEffect(() => {
     const handleLoad = () => {
@@ -80,11 +82,6 @@ const FiltreRv = () => {
   };
   const handleView = () => {
     setViewDetail(!viewDetail);
-    if (!viewDetail) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "scroll";
-    }
   };
   const handleViewRv = (id: number) => {
     const rv = allRv?.find((item) => item.id === id);

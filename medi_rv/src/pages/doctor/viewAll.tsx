@@ -15,6 +15,7 @@ import { useState } from "react";
 import type { rvDetail } from "../../types/rvDetail";
 import DetailOneRv from "../../components/detailOneRv";
 import { useAuth } from "../../context/useAuth";
+import { useBodyScrollLock } from "../../hooks/useBodyScrollLock";
 
 const ViewAll = () => {
   const { user } = useAuth();
@@ -35,6 +36,7 @@ const ViewAll = () => {
     speciality: "",
     status: "",
   });
+  useBodyScrollLock(viewDetailRv);
   const statStyle =
     "rounded-full inline-flex justify-center items-center p-1 bg-[#E0F2F4] text-[#0B6B78] size-6";
 
@@ -51,11 +53,6 @@ const ViewAll = () => {
 
   const handleView = () => {
     setViewDetailRv(!viewDetailRv);
-    if (!viewDetailRv) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "scroll";
-    }
   };
   const handleViewDetail = (id: number) => {
     const rv = rvDoctor.find((item) => item.id === id);
