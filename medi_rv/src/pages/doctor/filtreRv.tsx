@@ -1,6 +1,7 @@
 import { useParams } from "react-router-dom";
 import { useDoctorAppointments } from "../../hooks/useDoctorAppointments";
 import type { AppointmentStatus, DoctorAppointment } from "../../types/appointment";
+import DoctorStatLoader from "../../components/doctor/doctorStatLoader";
 
 const statusLabels: Record<AppointmentStatus, string> = {
   pending: "En attente",
@@ -31,7 +32,7 @@ const FiltreRv = () => {
     : appointments.filter((appointment) => appointment.status === slug);
 
   if (isLoading) {
-    return <p role="status" aria-live="polite" className="rounded-xl bg-white p-6 text-gray-600">Chargement des rendez-vous…</p>;
+    return <DoctorStatLoader/>;
   }
   if (error) {
     return <div className="rounded-xl bg-white p-6"><p role="alert" className="text-red-700">{error || "Impossible de charger les rendez-vous."}</p><button type="button" onClick={reload} className="mt-3 text-[#0B6B78] underline">Réessayer</button></div>;

@@ -14,13 +14,27 @@ function getRoleHome(role: UserRole, doctorStatus: DoctorStatus): string {
 
 function SessionLoading() {
   return (
-    <main
-      className="flex min-h-screen items-center justify-center bg-[#F4F7F9] p-6 text-[#0D2E35]"
-      role="status"
-      aria-live="polite"
-    >
-      <p>Vérification de votre session…</p>
-    </main>
+    
+<div className="flex items-center justify-center min-h-screen">
+  <div className="relative">
+    <div className="relative w-32 h-32">
+      <div
+        className="absolute w-full h-full rounded-full border-[3px] border-gray-100/10 border-r-[#0B6B78] border-b-[#0B6B78] animate-[spin_3s]"
+        
+      ></div>
+
+      <div
+        className="absolute w-full h-full rounded-full border-[3px] border-gray-100/10 border-t-[#0B6B78] animate-[spin_2s_reverse]"
+       
+      ></div>
+    </div>
+
+    <div
+      className="absolute inset-0 bg-linear-to-tr from-[#0ff]/10 via-transparent to-[#0ff]/5 animate-pulse rounded-full blur-sm"
+    ></div>
+  </div>
+</div>
+
   );
 }
 

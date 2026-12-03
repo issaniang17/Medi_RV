@@ -8,6 +8,7 @@ import { useAuth } from "../../context/useAuth";
 import { appointmentService } from "../../services/appointment.service";
 import { ApiError, toApiError } from "../../services/api";
 import type { Appointment, PatientAppointment } from "../../types/appointment";
+import PatientsLoader from "../../components/patients/patientsLoader";
 
 async function loadAppointmentsWithDetails(): Promise<PatientAppointment[]> {
   return appointmentService.getMine();
@@ -100,7 +101,7 @@ const RendezVous = () => {
         </div>
       )}
 
-      {!appointments && !listError && <p className="px-6 py-10 text-center text-gray-600" role="status" aria-live="polite">Chargement de vos rendez-vous…</p>}
+      {!appointments && !listError && <PatientsLoader/>}
       {listError && (
         <div className="mx-6 rounded-xl border border-red-200 bg-red-50 p-5 text-red-800" role="alert">
           <p>Impossible de charger vos rendez-vous.</p>

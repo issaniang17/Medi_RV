@@ -7,6 +7,7 @@ import { useAuth } from "../../context/useAuth";
 import { ApiError, toApiError } from "../../services/api";
 import { appointmentService } from "../../services/appointment.service";
 import type { Appointment } from "../../types/appointment";
+import PatientsLoader from "../../components/patients/patientsLoader";
 
 type AppointmentStats = {
   upcoming: number;
@@ -78,7 +79,7 @@ const Acceuil = () => {
   }, [requestKey, userId]);
 
   if (isLoading) {
-    return <div className="p-6 text-center" role="status" aria-live="polite">Chargement du profil…</div>;
+    return <PatientsLoader/>;
   }
   if (!user) return <Navigate to="/auth/login" replace />;
   if (user.role !== "patient") return <Navigate to="/" replace />;
