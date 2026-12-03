@@ -1,23 +1,35 @@
-import { Heart, LogOut, Menu, X } from "lucide-react";
-import { Link, NavLink, Outlet } from "react-router-dom";
+import { Heart, Menu, X } from "lucide-react";
+import { NavLink, Outlet } from "react-router-dom";
 import { useState } from "react";
-import type { registerProps } from "../../components/forms/register";
 import InitialName from "../../components/initialName";
 import { adminNav } from "../../constante";
-
+import LogoutButton from "../../components/auth/LogoutButton";
+import { useAuth } from "../../context/useAuth";
+import { useBodyScrollLock } from "../../hooks/useBodyScrollLock";
 
 const AdminDashboard = () => {
-  const profil: registerProps = JSON.parse(
-    localStorage.getItem("Register") ?? "",
-  );
   const [viewSidebar, setViewSidebar] = useState(false);
+  useBodyScrollLock(viewSidebar);
+  const { user, isLoading } = useAuth();
+
+  if (isLoading) {
+    return (
+      <main
+        className="flex min-h-screen items-center justify-center bg-[#F4F7F9] p-6 text-[#0D2E35]"
+        role="status"
+        aria-live="polite"
+      >
+        Vérification de votre session…
+      </main>
+    );
+  }
+
+  if (!user || user.role !== "admin") {
+    return null;
+  }
+
   const handleSidebarView = () => {
     setViewSidebar(!viewSidebar);
-    if (!viewSidebar) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "auto";
-    }
   };
   return (
     <div className="bg-[#F4F7F9]">
@@ -32,8 +44,8 @@ const AdminDashboard = () => {
 
         <InitialName
           bgAndTextStyle="text-white bg-[#0B6B78]"
-          firstName={profil.firstName}
-          lastName={profil.lastName}
+          firstName={user.firstName}
+          lastName={user.lastName}
         />
         </div>
       </div>
@@ -83,19 +95,17 @@ const AdminDashboard = () => {
             <div className="flex gap-2 items-center">
               <InitialName
                 bgAndTextStyle="text-white bg-[#0B6B78]"
-                firstName={profil.firstName}
-                lastName={profil.lastName}
+                firstName={user.firstName}
+                lastName={user.lastName}
               />
               <div>
                 <p className="capitalize font-semibold text-sm">
-                  {profil.firstName} {profil.lastName}
+                  {user.firstName} {user.lastName}
                 </p>
-                <p className="font-light text-sm ">{profil.email}</p>
+                <p className="font-light text-sm ">{user.email}</p>
               </div>
             </div>
-            <Link to={"/auth/login"}>
-              <LogOut />
-            </Link>
+            <LogoutButton />
           </div>
         </div>
         <div

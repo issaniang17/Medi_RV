@@ -1,22 +1,29 @@
-import { Heart, LogOut, Menu, X } from "lucide-react";
-import { Link, NavLink, Outlet } from "react-router-dom";
-import type { registerProps } from "../components/forms/register";
+import { Heart, Menu, X } from "lucide-react";
+import { Navigate, NavLink, Outlet } from "react-router-dom";
+import LogoutButton from "../components/auth/LogoutButton";
 import { useState } from "react";
 import { patientNavigation } from "../constante";
 import InitialName from "../components/initialName";
+import { useAuth } from "../context/useAuth";
+import { useBodyScrollLock } from "../hooks/useBodyScrollLock";
 
 const PatientDashboard = () => {
-  const profil: registerProps = JSON.parse(
-    localStorage.getItem("Register") ?? "",
-  );
+  const { user, isLoading } = useAuth();
   const [viewSidebar, setViewSidebar] = useState(false);
+  useBodyScrollLock(viewSidebar);
+
+  if (isLoading) {
+    return (
+      <div className="p-6 text-center" role="status" aria-live="polite">
+        Chargement du profil…
+      </div>
+    );
+  }
+  if (!user) return <Navigate to="/auth/login" replace />;
+  if (user.role !== "patient") return <Navigate to="/" replace />;
+
   const handleSidebarView = () => {
     setViewSidebar(!viewSidebar);
-    if (!viewSidebar) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "auto";
-    }
   };
   return (
     <div className="bg-[#F4F7F9]">
@@ -30,8 +37,8 @@ const PatientDashboard = () => {
 
         <InitialName
           bgAndTextStyle="text-white bg-[#0B6B78]"
-          firstName={profil.firstName}
-          lastName={profil.lastName}
+          firstName={user.firstName}
+          lastName={user.lastName}
         />
       </div>
       <div className="mt-20">
@@ -80,19 +87,17 @@ const PatientDashboard = () => {
             <div className="flex gap-2 items-center">
               <InitialName
                 bgAndTextStyle="text-white bg-[#0B6B78]"
-                firstName={profil.firstName}
-                lastName={profil.lastName}
+                firstName={user.firstName}
+                lastName={user.lastName}
               />
               <div>
                 <p className="capitalize font-semibold text-sm">
-                  {profil.firstName} {profil.lastName}
+                  {user.firstName} {user.lastName}
                 </p>
-                <p className="font-light text-sm ">{profil.email}</p>
+                <p className="font-light text-sm ">{user.email}</p>
               </div>
             </div>
-            <Link to={"/auth/login"}>
-              <LogOut />
-            </Link>
+            <LogoutButton />
           </div>
         </div>
         <div

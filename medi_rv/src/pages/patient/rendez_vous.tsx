@@ -12,6 +12,7 @@ import RvCard from "../../components/patients/rvCard";
 import { useState } from "react";
 import type { rvDetail } from "../../types/rvDetail";
 import DetailOneRv from "../../components/detailOneRv";
+import { useBodyScrollLock } from "../../hooks/useBodyScrollLock";
 
 const RendezVous = () => {
   const [styleStatus, setStyleStatus] = useState<{
@@ -31,13 +32,10 @@ const RendezVous = () => {
     speciality: "",
     status: "",
   });
+  useBodyScrollLock(viewRvDetail);
+
   const handleViewDetail = () => {
     setViewRvDetail(!viewRvDetail);
-    if (!viewRvDetail) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "scroll";
-    }
   };
   const handleReject = (id: number) => {
     const oneRv = rv.find((rv) => rv.id === id);

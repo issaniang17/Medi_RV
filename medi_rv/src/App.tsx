@@ -24,6 +24,7 @@ import AdminHome from "./pages/admin/home";
 import AllUsers from "./pages/admin/allUsers";
 import AllAdminDoctors from "./pages/admin/allDoctors";
 import Setting from "./pages/admin/setting";
+import ProtectedRoute from "./components/auth/ProtectedRoute";
 
 const App = () => {
   const { pathname } = useLocation();
@@ -45,27 +46,33 @@ const App = () => {
           <Route path="change-password" element={<ResetPassword />} />
         </Route>
         <Route path="/doctor-applications/" element={<DoctorRegister />} />
-        <Route path="/auth/me/" element={<PatientDashboard />}>
-          <Route index element={<Navigate to="accueil" replace />} />
-          <Route path="accueil" element={<Acceuil />} />
-          <Route path="appointments" element={<RendezVous />} />
-          <Route path="profil" element={<Profil />} />
-        </Route>
-        <Route path="/doctor/dashboard/" element={<DoctorDashboard />}>
-          <Route index element={<Navigate to={"view"} replace />} />
-          <Route path="view" element={<ViewAll />} />
-          <Route path="availabilities" element={<Disponibility />} />
-          <Route path="appointments" element={<RvAction />}>
-            <Route index element={<Navigate to="all" replace />} />
-            <Route path=":slug" element={<FiltreRv />} />
+        <Route element={<ProtectedRoute allowedRoles={["patient"]} />}>
+          <Route path="/auth/me/" element={<PatientDashboard />}>
+            <Route index element={<Navigate to="accueil" replace />} />
+            <Route path="accueil" element={<Acceuil />} />
+            <Route path="appointments" element={<RendezVous />} />
+            <Route path="profil" element={<Profil />} />
           </Route>
         </Route>
-        <Route path="/admin" element={<AdminDashboard />}>
-          <Route index element={<Navigate to={"dashboard"} replace />} />
-          <Route path="dashboard" element={<AdminHome />} />
-          <Route path="users" element={<AllUsers />} />
-          <Route path="doctors" element={<AllAdminDoctors />} />
-          <Route path="setting" element={<Setting />} />
+        <Route element={<ProtectedRoute allowedRoles={["doctor"]} />}>
+          <Route path="/doctor/dashboard/" element={<DoctorDashboard />}>
+            <Route index element={<Navigate to={"view"} replace />} />
+            <Route path="view" element={<ViewAll />} />
+            <Route path="availabilities" element={<Disponibility />} />
+            <Route path="appointments" element={<RvAction />}>
+              <Route index element={<Navigate to="all" replace />} />
+              <Route path=":slug" element={<FiltreRv />} />
+            </Route>
+          </Route>
+        </Route>
+        <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
+          <Route path="/admin" element={<AdminDashboard />}>
+            <Route index element={<Navigate to={"dashboard"} replace />} />
+            <Route path="dashboard" element={<AdminHome />} />
+            <Route path="users" element={<AllUsers />} />
+            <Route path="doctors" element={<AllAdminDoctors />} />
+            <Route path="setting" element={<Setting />} />
+          </Route>
         </Route>
       </Routes>
       <Toaster richColors position="top-center" />

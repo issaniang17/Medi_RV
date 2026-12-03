@@ -11,3 +11,12 @@ export type DoctorRegister = {
     order_number:string;
     etablissement_name:string
 }
+
+export interface DoctorProfile {
+  doctorId: string;
+  specialty: string;
+  professionalNumber: string;
+  address: string;
+  city: string;
+  establishmentName: string;
+}
