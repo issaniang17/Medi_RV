@@ -1,6 +1,6 @@
 import { useParams } from "react-router-dom";
 import { useDoctorAppointments } from "../../hooks/useDoctorAppointments";
-import type { Appointment, AppointmentStatus } from "../../types/appointment";
+import type { AppointmentStatus, DoctorAppointment } from "../../types/appointment";
 
 const statusLabels: Record<AppointmentStatus, string> = {
   pending: "En attente",
@@ -42,19 +42,21 @@ const FiltreRv = () => {
 
   return (
     <div className="flex flex-col gap-4">
-      {filtered.map((appointment: Appointment) => (
+      {filtered.map((appointment: DoctorAppointment) => (
         <article key={appointment.id} className="rounded-xl border border-gray-100 bg-white p-5 shadow-sm">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h2 className="font-semibold">Patient · réf. <span title={appointment.patientId}>{appointment.patientId.slice(0, 8)}</span></h2>
+              <h2 className="font-semibold">{appointment.patient ? `${appointment.patient.firstName} ${appointment.patient.lastName}` : "Patient indisponible"}</h2>
               <p className="mt-1 text-sm text-gray-600">{dateLabel(appointment.date)} · {appointment.startTime} – {appointment.endTime}</p>
-              <p className="mt-1 text-sm text-gray-600">Service · réf. <span title={appointment.serviceId}>{appointment.serviceId.slice(0, 8)}</span></p>
+              <p className="mt-1 text-sm text-gray-600">{appointment.service?.name ?? "Service indisponible"}</p>
             </div>
             <span className={`rounded-full border px-3 py-1 text-sm ${statusStyles[appointment.status]}`}>{statusLabels[appointment.status]}</span>
           </div>
           <div className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
             <p><span className="font-medium">Motif :</span> {appointment.reason}</p>
             <p><span className="font-medium">Tarif réservé :</span> {new Intl.NumberFormat("fr-FR").format(appointment.priceAtBooking)} FCFA</p>
+            {appointment.patient && <p><span className="font-medium">Téléphone :</span> {appointment.patient.phone || "Non renseigné"}</p>}
+            {appointment.service && <p><span className="font-medium">Durée :</span> {appointment.service.duration} min · Tarif actuel : {new Intl.NumberFormat("fr-FR").format(appointment.service.price)} FCFA</p>}
           </div>
           <div className="mt-4 flex flex-wrap gap-2">
             {appointment.status === "pending" && <>

@@ -1,8 +1,11 @@
 import { api } from "./api";
 import type {
   Appointment,
+  AppointmentDetails,
   AppointmentSlots,
   CreateAppointmentPayload,
+  DoctorAppointment,
+  PatientAppointment,
 } from "../types/appointment";
 
 export const appointmentService = {
@@ -22,13 +25,20 @@ export const appointmentService = {
     return response.data;
   },
 
-  async getMine(): Promise<Appointment[]> {
-    const response = await api.get<Appointment[]>("/appointments/me");
+  async getMine(): Promise<PatientAppointment[]> {
+    const response = await api.get<PatientAppointment[]>("/appointments/me");
     return response.data;
   },
 
-  async getForDoctor(): Promise<Appointment[]> {
-    const response = await api.get<Appointment[]>("/doctors/me/appointments");
+  async getForDoctor(): Promise<DoctorAppointment[]> {
+    const response = await api.get<DoctorAppointment[]>("/doctors/me/appointments");
+    return response.data;
+  },
+
+  async getOne(appointmentId: string): Promise<AppointmentDetails> {
+    const response = await api.get<AppointmentDetails>(
+      `/appointments/${encodeURIComponent(appointmentId)}`,
+    );
     return response.data;
   },
 

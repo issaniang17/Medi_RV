@@ -7,32 +7,10 @@ import RvCard from "../../components/patients/rvCard";
 import { useAuth } from "../../context/useAuth";
 import { appointmentService } from "../../services/appointment.service";
 import { ApiError, toApiError } from "../../services/api";
-import { doctorService } from "../../services/doctor.service";
-import { serviceService } from "../../services/service.service";
 import type { Appointment, PatientAppointment } from "../../types/appointment";
-import type { DoctorService, PublicDoctor } from "../../types/doctor";
 
 async function loadAppointmentsWithDetails(): Promise<PatientAppointment[]> {
-  const appointments = await appointmentService.getMine();
-  const doctorIds = [...new Set(appointments.map((appointment) => appointment.doctorId))];
-  const serviceIds = [...new Set(appointments.map((appointment) => appointment.serviceId))];
-  const [doctorEntries, serviceEntries] = await Promise.all([
-    Promise.all(doctorIds.map(async (id): Promise<[string, PublicDoctor | null]> => {
-      try { return [id, await doctorService.getPublicDoctor(id)]; }
-      catch { return [id, null]; }
-    })),
-    Promise.all(serviceIds.map(async (id): Promise<[string, DoctorService | null]> => {
-      try { return [id, await serviceService.getPublicService(id)]; }
-      catch { return [id, null]; }
-    })),
-  ]);
-  const doctors = new Map(doctorEntries);
-  const services = new Map(serviceEntries);
-  return appointments.map((appointment) => ({
-    ...appointment,
-    doctor: doctors.get(appointment.doctorId) ?? null,
-    service: services.get(appointment.serviceId) ?? null,
-  }));
+  return appointmentService.getMine();
 }
 
 const RendezVous = () => {

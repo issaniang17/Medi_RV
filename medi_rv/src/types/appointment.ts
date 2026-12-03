@@ -20,6 +20,45 @@ export interface Appointment {
   updatedAt: string;
 }
 
+export interface AppointmentServiceSummary {
+  id: string;
+  name: string;
+  duration: number;
+  price: number;
+}
+
+export interface AppointmentPatientSummary {
+  id: string;
+  firstName: string;
+  lastName: string;
+  phone: string;
+}
+
+export interface AppointmentDoctorSummary {
+  id: string;
+  firstName: string;
+  lastName: string;
+  specialty: string;
+  city: string;
+  address: string;
+}
+
+export interface DoctorAppointment extends Appointment {
+  patient: AppointmentPatientSummary | null;
+  service: AppointmentServiceSummary | null;
+}
+
+export interface PatientAppointment extends Appointment {
+  doctor: AppointmentDoctorSummary | null;
+  service: AppointmentServiceSummary | null;
+}
+
+export interface AppointmentDetails extends Appointment {
+  patient?: AppointmentPatientSummary | null;
+  doctor?: AppointmentDoctorSummary | null;
+  service?: AppointmentServiceSummary | null;
+}
+
 export interface AppointmentSlot {
   date: string;
   startTime: string;
@@ -51,10 +90,4 @@ export interface CreateAppointmentPayload {
   startTime: string;
   reason: string;
 }
-
-export interface PatientAppointment extends Appointment {
-  doctor: PublicDoctor | null;
-  service: DoctorService | null;
-}
-import type { DoctorService, PublicDoctor } from "./doctor";
 

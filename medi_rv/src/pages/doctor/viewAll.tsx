@@ -4,14 +4,14 @@ import WelcomeCard from "../../components/patients/welcomeCard";
 import CardRv from "../../components/patients/cardRvStats";
 import { useAuth } from "../../context/useAuth";
 import { useDoctorAppointments } from "../../hooks/useDoctorAppointments";
-import type { Appointment } from "../../types/appointment";
+import type { DoctorAppointment } from "../../types/appointment";
 
 function dateLabel(date: string): string {
   const [year, month, day] = date.slice(0, 10).split("-");
   return `${day}/${month}/${year}`;
 }
 
-const appointmentStatusLabels: Record<Appointment["status"], string> = {
+const appointmentStatusLabels: Record<DoctorAppointment["status"], string> = {
   pending: "En attente",
   accepted: "Accepté",
   rejected: "Refusé",
@@ -20,18 +20,20 @@ const appointmentStatusLabels: Record<Appointment["status"], string> = {
 };
 
 function AppointmentCard({ appointment, busy, onAction, canComplete }: {
-  appointment: Appointment;
+  appointment: DoctorAppointment;
   busy: boolean;
-  onAction: (appointment: Appointment, action: "accept" | "reject" | "complete") => void;
+  onAction: (appointment: DoctorAppointment, action: "accept" | "reject" | "complete") => void;
   canComplete: boolean;
 }) {
   return (
     <article className="rounded-xl bg-white p-4 shadow-sm">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="font-semibold">Patient · réf. <span title={appointment.patientId}>{appointment.patientId.slice(0, 8)}</span></p>
+          <p className="font-semibold">{appointment.patient ? `${appointment.patient.firstName} ${appointment.patient.lastName}` : "Patient indisponible"}</p>
           <p className="text-sm text-gray-600">{dateLabel(appointment.date)} · {appointment.startTime} – {appointment.endTime}</p>
-          <p className="mt-1 text-sm text-gray-600">Service · réf. <span title={appointment.serviceId}>{appointment.serviceId.slice(0, 8)}</span></p>
+          <p className="mt-1 text-sm text-gray-600">{appointment.service?.name ?? "Service indisponible"}</p>
+          {appointment.service && <p className="text-sm text-gray-600">{appointment.service.duration} min · {new Intl.NumberFormat("fr-FR").format(appointment.service.price)} FCFA</p>}
+          {appointment.patient && <p className="mt-1 text-sm text-gray-600">Tél. : {appointment.patient.phone || "Non renseigné"}</p>}
           <p className="mt-1 text-sm"><span className="font-medium">Motif :</span> {appointment.reason}</p>
         </div>
         <span className="rounded-full bg-gray-100 px-3 py-1 text-sm">{appointmentStatusLabels[appointment.status]}</span>

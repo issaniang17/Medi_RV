@@ -3,11 +3,11 @@ import { toast } from "sonner";
 import { useAuth } from "../context/useAuth";
 import { toApiError } from "../services/api";
 import { appointmentService } from "../services/appointment.service";
-import type { Appointment } from "../types/appointment";
+import type { DoctorAppointment } from "../types/appointment";
 
 type Action = "accept" | "reject" | "complete";
 type AppointmentState =
-  | { status: "loaded"; key: string; appointments: Appointment[] }
+  | { status: "loaded"; key: string; appointments: DoctorAppointment[] }
   | { status: "error"; key: string; message: string };
 
 export function useDoctorAppointments() {
@@ -38,7 +38,7 @@ export function useDoctorAppointments() {
 
   const reload = useCallback(() => setRetryCount((count) => count + 1), []);
 
-  const hasEnded = useCallback((appointment: Appointment) => {
+  const hasEnded = useCallback((appointment: DoctorAppointment) => {
     const parts = new Intl.DateTimeFormat("en-CA", {
       timeZone: "Africa/Dakar",
       year: "numeric",
@@ -57,7 +57,7 @@ export function useDoctorAppointments() {
       (appointment.date === today && appointment.endTime.slice(0, 8) < currentTime);
   }, [now]);
 
-  const performAction = useCallback(async (appointment: Appointment, action: Action) => {
+  const performAction = useCallback(async (appointment: DoctorAppointment, action: Action) => {
     if (actionLock.current) return;
     if (action === "accept" && appointment.status !== "pending") return;
     if (action === "reject" && appointment.status !== "pending") return;

@@ -56,7 +56,8 @@ const RvCard = ({ appointment, isCancelling, cancelError, onCancel }: RvCardProp
           <span className="flex items-center gap-2"><Calendar className="text-[#0B6B78]" size={18} />{formatDate(appointment.date)}</span>
           <span className="flex items-center gap-2"><Clock className="text-[#0B6B78]" size={18} />{appointment.startTime}–{appointment.endTime}</span>
           <span className="flex items-center gap-2"><MapPin className="text-[#0B6B78]" size={18} />{address}</span>
-          <span>{new Intl.NumberFormat("fr-FR").format(appointment.priceAtBooking)} FCFA</span>
+          {appointment.service && <span>{appointment.service.duration} min</span>}
+          <span>Tarif à la réservation : {new Intl.NumberFormat("fr-FR").format(appointment.priceAtBooking)} FCFA</span>
         </div>
         <p className="text-sm text-gray-600"><span className="font-medium">Motif :</span> {appointment.reason}</p>
       </div>
