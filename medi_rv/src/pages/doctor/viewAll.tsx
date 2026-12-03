@@ -5,6 +5,7 @@ import CardRv from "../../components/patients/cardRvStats";
 import { useAuth } from "../../context/useAuth";
 import { useDoctorAppointments } from "../../hooks/useDoctorAppointments";
 import type { DoctorAppointment } from "../../types/appointment";
+import DoctorStatLoader from "../../components/doctor/doctorStatLoader";
 
 function dateLabel(date: string): string {
   const [year, month, day] = date.slice(0, 10).split("-");
@@ -70,7 +71,7 @@ const ViewAll = () => {
         />
       </div>
 
-      {isLoading ? <p role="status" aria-live="polite" className="rounded-xl bg-white p-6 text-gray-600">Chargement des rendez-vous…</p> : error ? (
+      {isLoading ? <DoctorStatLoader/> : error ? (
         <div className="mx-4 rounded-xl bg-white p-5"><p role="alert" className="text-red-700">{error || "Impossible de charger les rendez-vous."}</p><button type="button" onClick={reload} className="mt-3 text-[#0B6B78] underline">Réessayer</button></div>
       ) : <>
         <div className="grid grid-cols-2 gap-4 px-4 md:grid-cols-4">

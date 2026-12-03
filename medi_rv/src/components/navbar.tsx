@@ -185,7 +185,7 @@ const Navbar = () => {
           }
 
           return item.url.includes("#") ? (
-            <a href={item.url} key={index}>{item.nom}</a>
+            <a href={item.url} key={index} className="hover:text-gray-600 duration-200 ease-in">{item.nom}</a>
           ) : (
             <NavLink
               to={item.url}

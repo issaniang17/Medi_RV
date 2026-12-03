@@ -11,6 +11,7 @@ import type {
   DoctorUnavailability,
   DoctorUnavailabilityPayload,
 } from "../../types/availability";
+import DoctorStatLoader from "../../components/doctor/doctorStatLoader";
 
 const days: { value: DayOfWeek; label: string }[] = [
   { value: "monday", label: "Lundi" },
@@ -223,10 +224,10 @@ export default function Disponibility() {
   }
 
   const currentData = data?.key === requestKey ? data : null;
-  const loading = <p role="status" aria-live="polite" className="rounded-xl bg-white p-5 text-gray-600">Chargement…</p>;
+  const loading = <DoctorStatLoader/>;
 
   return (
-    <main className="mx-auto flex max-w-5xl flex-col gap-8 text-[#0D2E35]">
+    <main className="mx-auto px-2 flex max-w-5xl flex-col gap-8 text-[#0D2E35]">
       <header>
         <h1 className="text-2xl font-bold md:text-3xl">Disponibilités et absences</h1>
         <p className="mt-2 text-sm text-gray-600">Les horaires définissent vos plages habituelles. Les absences bloquent les périodes indiquées; les créneaux réservables sont recalculés par le serveur.</p>

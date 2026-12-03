@@ -30,7 +30,7 @@ const Profil = () => {
             <User />
           </div>
         </div>
-        <div className="flex justify-evenly">
+        <div className="flex sm:justify-evenly flex-col gap-4 sm:flex-row  ">
           <div>
             <p>Tel mobile</p>
             <p className="text-[#0B6B78]">{user.phone}</p>

@@ -8,6 +8,7 @@ import { doctorService } from "../../services/doctor.service";
 import { serviceService } from "../../services/service.service";
 import type { AppointmentSlots } from "../../types/appointment";
 import type { DoctorService, PublicDoctor } from "../../types/doctor";
+import PatientsLoader from "../../components/patients/patientsLoader";
 
 function addDays(date: string, days: number): string {
   const value = new Date(`${date}T00:00:00.000Z`);
@@ -177,7 +178,7 @@ const BookAppointment = () => {
                     <label className="flex flex-col gap-2 font-medium">Jusqu’au<input className="rounded-lg border border-gray-300 p-3" type="date" min={from} max={from ? addDays(from, 30) : undefined} value={to} onChange={(event) => { setTo(event.target.value); setSelectedSlot(null); }} /></label>
                   </fieldset>
                   {!periodValid && <p className="mt-3 text-sm text-red-700" role="alert">Choisissez une période valide de 31 jours maximum.</p>}
-                  {periodValid && !currentSlotsState && <p className="mt-5" role="status" aria-live="polite">Recherche des créneaux disponibles…</p>}
+                  {periodValid && !currentSlotsState && <PatientsLoader/>}
                   {currentSlotsState?.status === "error" && (
                     <div className="mt-5 rounded-lg border border-red-200 bg-red-50 p-4 text-red-800" role="alert">
                       <p>Impossible de charger les créneaux. {currentSlotsState.error.message}</p>
