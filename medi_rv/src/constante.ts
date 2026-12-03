@@ -365,6 +365,11 @@ export const doctorNav: navPatient[] = [
     name: "Rendez-vous",
     url: "/doctor/dashboard/appointments/",
   },
+  {
+    icon: Stethoscope,
+    name: "Mes services",
+    url: "/doctor/dashboard/services",
+  },
 ];
 
 export const filtreDoctorNav: { url: string; name: string }[] = [

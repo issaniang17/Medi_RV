@@ -20,6 +20,7 @@ import ViewAll from "./pages/doctor/viewAll";
 import Disponibility from "./pages/doctor/disponibility";
 import RvAction from "./pages/doctor/rvAction";
 import FiltreRv from "./pages/doctor/filtreRv";
+import DoctorServices from "./pages/doctor/services";
 import AdminDashboard from "./pages/admin/adminDashbord";
 import AdminHome from "./pages/admin/home";
 import AllUsers from "./pages/admin/allUsers";
@@ -61,6 +62,7 @@ const App = () => {
             <Route index element={<Navigate to={"view"} replace />} />
             <Route path="view" element={<ViewAll />} />
             <Route path="availabilities" element={<Disponibility />} />
+            <Route path="services" element={<DoctorServices />} />
             <Route path="appointments" element={<RvAction />}>
               <Route index element={<Navigate to="all" replace />} />
               <Route path=":slug" element={<FiltreRv />} />
