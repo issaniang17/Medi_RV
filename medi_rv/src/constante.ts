@@ -30,8 +30,6 @@ import type { specialityItems } from "./types/speciality";
 import type { stepProps } from "./types/comment_marche";
 import type { doctorProps } from "./components/doctorCard";
 import type { socialCardProps } from "./components/socialMediaCard";
-import { FaFacebookF, FaLinkedinIn } from "react-icons/fa";
-import { BsInstagram, BsTwitter } from "react-icons/bs";
 import type { navPatient } from "./types/patientNav";
 import type { rvDetail } from "./types/rvDetail";
 import type { cardAdminProps } from "./types/cardAdmin";
@@ -97,7 +95,7 @@ export const specialities: specialityItems[] = [
   },
   {
     icon: HeartPulse,
-    speciality: "Cardiologies",
+    speciality: "Cardiologie",
     iconStyle:
       "bg-[#FEF2F2] hover:bg-[#E7000B] text-[#E7000B] hover:text-white",
   },
@@ -172,24 +170,8 @@ export const supportClient: { icon: LucideIcon; info: string }[] = [
     info: "Support en français",
   },
 ];
-export const socialMedia: socialCardProps[] = [
-  {
-    icon: FaFacebookF,
-    url: "#",
-  },
-  {
-    icon: BsTwitter,
-    url: "#",
-  },
-  {
-    icon: BsInstagram,
-    url: "#",
-  },
-  {
-    icon: FaLinkedinIn,
-    url: "#",
-  },
-];
+// Aucun profil social officiel n’est documenté dans le projet.
+export const socialMedia: socialCardProps[] = [];
 
 export const footerLink = {
   plateforme: [
@@ -199,20 +181,19 @@ export const footerLink = {
     { url: "/auth/me", nom: "Mon compte" },
   ],
   specialites: [
-    { url: "", nom: "Médecine générale" },
-    { url: "", nom: "Cardiologie" },
-    { url: "", nom: "Pédiatrie" },
-    { url: "", nom: "Gynécologie" },
-    { url: "", nom: "Dermatologie" },
-    { url: "", nom: "Dentiste" },
+    { url: "/doctors?specialty=M%C3%A9decine%20g%C3%A9n%C3%A9rale", nom: "Médecine générale" },
+    { url: "/doctors?specialty=Cardiologie", nom: "Cardiologie" },
+    { url: "/doctors?specialty=P%C3%A9diatrie", nom: "Pédiatrie" },
+    { url: "/doctors?specialty=Gyn%C3%A9cologie", nom: "Gynécologie" },
+    { url: "/doctors?specialty=Dermatologie", nom: "Dermatologie" },
+    { url: "/doctors?specialty=Dentiste", nom: "Dentiste" },
   ],
   professionnels: [
-    { url: "/doctor-applications/", nom: "Rejoindre MediRDV" },
+    { url: "/doctor-applications/", nom: "Rejoindre MediRV" },
     { url: "/doctor/dashboard", nom: "Espace médecin" },
-    { url: "", nom: "Facturation" },
   ],
   aide: [
-    { url: "#comment-marche", nom: "Comment ça marche" },
+    { url: "/#comment-marche", nom: "Comment ça marche" },
     { url: "/faq", nom: "FAQ" },
     { url: "/confidentialite", nom: "Politique de confidentialité" },
     { url: "/cgu", nom: "Conditions d'utilisation" },
