@@ -13,12 +13,14 @@ import DoctorRegister from "./pages/doctor/doctorRegister";
 import PatientDashboard from "./dashboard/patientDashboard";
 import Acceuil from "./pages/patient/acceuil";
 import RendezVous from "./pages/patient/rendez_vous";
+import BookAppointment from "./pages/patient/bookAppointment";
 import Profil from "./pages/patient/profil";
 import DoctorDashboard from "./pages/doctor/doctorDashboard";
 import ViewAll from "./pages/doctor/viewAll";
 import Disponibility from "./pages/doctor/disponibility";
 import RvAction from "./pages/doctor/rvAction";
 import FiltreRv from "./pages/doctor/filtreRv";
+import DoctorServices from "./pages/doctor/services";
 import AdminDashboard from "./pages/admin/adminDashbord";
 import AdminHome from "./pages/admin/home";
 import AllUsers from "./pages/admin/allUsers";
@@ -51,6 +53,7 @@ const App = () => {
             <Route index element={<Navigate to="accueil" replace />} />
             <Route path="accueil" element={<Acceuil />} />
             <Route path="appointments" element={<RendezVous />} />
+            <Route path="book/:doctorId" element={<BookAppointment />} />
             <Route path="profil" element={<Profil />} />
           </Route>
         </Route>
@@ -59,6 +62,7 @@ const App = () => {
             <Route index element={<Navigate to={"view"} replace />} />
             <Route path="view" element={<ViewAll />} />
             <Route path="availabilities" element={<Disponibility />} />
+            <Route path="services" element={<DoctorServices />} />
             <Route path="appointments" element={<RvAction />}>
               <Route index element={<Navigate to="all" replace />} />
               <Route path=":slug" element={<FiltreRv />} />
