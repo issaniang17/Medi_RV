@@ -4,7 +4,7 @@ export const AUTH_TOKEN_STORAGE_KEY = "medirdv.accessToken";
 export const AUTH_SESSION_INVALIDATED_EVENT =
   "medirdv:auth-session-invalidated";
 
-// const defaultApiUrl = "http://localhost:3000/api/v1";
+const defaultApiUrl = "http://localhost:3000/api/v1";
 
 export class ApiError extends Error {
   readonly status: number | null;
@@ -23,7 +23,7 @@ export class ApiError extends Error {
 }
 
 export const api = axios.create({
-  baseURL: import.meta.env.API_URL,
+  baseURL: import.meta.env.VITE_API_URL || defaultApiUrl,
   headers: {
     "Content-Type": "application/json",
   },
