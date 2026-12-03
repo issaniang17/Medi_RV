@@ -85,6 +85,9 @@ const App = () => {
               <Route index element={<Navigate to="all" replace />} />
               <Route path=":slug" element={<FiltreRv />} />
             </Route>
+            <Route element={<AuthenticatedRoute />}>
+          <Route path="account/password" element={<ChangePasswordPage />} />
+        </Route>
           </Route>
         </Route>
         <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
@@ -96,9 +99,7 @@ const App = () => {
             <Route path="setting" element={<Setting />} />
           </Route>
         </Route>
-        <Route element={<AuthenticatedRoute />}>
-          <Route path="/account/password" element={<ChangePasswordPage />} />
-        </Route>
+        
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
       <Toaster richColors position="top-center" />

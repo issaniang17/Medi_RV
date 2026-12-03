@@ -358,7 +358,7 @@ export const doctorNav: navPatient[] = [
   {
     icon: ShieldCheck,
     name: "Mot de passe",
-    url: "/account/password",
+    url: "/doctor/dashboard/account/password",
   },
 ];
 
