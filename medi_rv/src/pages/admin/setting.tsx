@@ -1,9 +1,9 @@
 import { UserLock, UserRoundPlus } from "lucide-react";
 import ActionCard from "./actionCard";
 import { useState } from "react";
-import RegisterForm from "../../components/forms/register";
+import AdminCreateUserForm from "../../components/forms/adminCreateUserForm";
 import DoctorRegisterForm from "../../components/forms/doctorRegisterForm";
-import ResetPassword from "../../components/forms/resetPassword";
+import ChangePassword from "../../components/forms/changePassword";
 
 const Setting = () => {
   const [addUser, setAddUser] = useState(false);
@@ -44,9 +44,9 @@ const Setting = () => {
         view={handleChangePassword}
         key={"reset password"}
       />
-      {addUser && <RegisterForm />}
+      {addUser && <AdminCreateUserForm />}
       {addDoctor && <DoctorRegisterForm style="md:w-1/2 md:mx-auto" />}
-      {changePassword && <ResetPassword/>}
+      {changePassword && <ChangePassword/>}
     </div>
   );
 };

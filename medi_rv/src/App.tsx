@@ -27,6 +27,13 @@ import AllUsers from "./pages/admin/allUsers";
 import AllAdminDoctors from "./pages/admin/allDoctors";
 import Setting from "./pages/admin/setting";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
+import AuthenticatedRoute from "./components/auth/AuthenticatedRoute";
+import ChangePasswordPage from "./pages/Auth/change_password";
+import SetNewPasswordPage from "./pages/Auth/set_new_password";
+import FaqPage from "./pages/public/faq";
+import PrivacyPage from "./pages/public/privacy";
+import TermsPage from "./pages/public/terms";
+import NotFoundPage from "./pages/public/notFound";
 
 const App = () => {
   const { pathname } = useLocation();
@@ -41,12 +48,17 @@ const App = () => {
           <Route path="/" element={<Home />} />
           <Route path="/doctors" element={<AllDoctors />} />
           <Route path="/doctors/:id" element={<DoctorDetail />} />
+          <Route path="/faq" element={<FaqPage />} />
+          <Route path="/confidentialite" element={<PrivacyPage />} />
+          <Route path="/cgu" element={<TermsPage />} />
         </Route>
         <Route path="/auth" element={<AuthDashboard />}>
           <Route path="login" element={<Login />} />
           <Route path="register" element={<Register />} />
           <Route path="change-password" element={<ResetPassword />} />
+          <Route path="reset-password" element={<SetNewPasswordPage />} />
         </Route>
+
         <Route path="/doctor-applications/" element={<DoctorRegister />} />
         <Route element={<ProtectedRoute allowedRoles={["patient"]} />}>
           <Route path="/auth/me/" element={<PatientDashboard />}>
@@ -55,6 +67,12 @@ const App = () => {
             <Route path="appointments" element={<RendezVous />} />
             <Route path="book/:doctorId" element={<BookAppointment />} />
             <Route path="profil" element={<Profil />} />
+            <Route element={<AuthenticatedRoute />}>
+              <Route
+                path="account/password"
+                element={<ChangePasswordPage />}
+              />
+            </Route>
           </Route>
         </Route>
         <Route element={<ProtectedRoute allowedRoles={["doctor"]} />}>
@@ -78,6 +96,10 @@ const App = () => {
             <Route path="setting" element={<Setting />} />
           </Route>
         </Route>
+        <Route element={<AuthenticatedRoute />}>
+          <Route path="/account/password" element={<ChangePasswordPage />} />
+        </Route>
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
       <Toaster richColors position="top-center" />
     </>

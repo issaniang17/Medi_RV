@@ -65,6 +65,29 @@ export const authService = {
     return response.data;
   },
 
+  async changePassword(payload: {
+    currentPassword: string;
+    newPassword: string;
+    confirmPassword: string;
+  }): Promise<void> {
+    await api.patch('/auth/change-password', payload);
+  },
+
+  async requestPasswordReset(email: string): Promise<{ message: string }> {
+    const response = await api.post<{ message: string }>('/auth/forgot-password', {
+      email: normalizeEmail(email),
+    });
+    return response.data;
+  },
+
+  async resetPassword(payload: {
+    token: string;
+    newPassword: string;
+    confirmPassword: string;
+  }): Promise<void> {
+    await api.post('/auth/reset-password', payload);
+  },
+
   logout(): void {
     if (typeof window !== 'undefined') {
       window.sessionStorage.removeItem(AUTH_TOKEN_STORAGE_KEY);

@@ -17,11 +17,13 @@ const Footer = () => {
           La plateforme de prise de rendez-vous médicaux en ligne, conçue pour
           le Sénégal.
         </p>
-        <div className="flex items-center gap-4">
-          {socialMedia.map((item, index) => (
-            <SocialMediaCard icon={item.icon} url={item.url} key={index}/>
-          ))}
-        </div>
+        {socialMedia.length > 0 && (
+          <div className="flex items-center gap-4">
+            {socialMedia.map((item, index) => (
+              <SocialMediaCard icon={item.icon} url={item.url} key={index}/>
+            ))}
+          </div>
+        )}
       </div>
       <div className="grid grid-cols-2 gap-5">
         <div className="space-y-3">
@@ -70,9 +72,7 @@ const Footer = () => {
           <h2 className="uppercase font-semibold ">aide</h2>
           <div className="flex flex-col gap-3 text-sm">
             {footerLink.aide.map((item, index) =>
-              item.url.includes("#") ? (
-                <a href={item.url} key={index}>{item.nom}</a>
-              ) : (
+              (
                 <Link
                   to={item.url}
                   key={index}
@@ -100,7 +100,7 @@ const Footer = () => {
           {"   "}
           {new Date().getFullYear()}
           {"   "}
-          MediRDV — Tous droits réservés. Fait avec soin au Sénégal.
+          MediRV — Tous droits réservés. Fait avec soin au Sénégal.
         </p>
       </div>
     </div>

@@ -13,7 +13,7 @@ const Join = () => {
             <p className="text-[#3BAA9E]">Commencez aujourd'hui.</p>
         </div>
         <div className="opacity-70 text-lg">
-            <p>Rejoignez plus de 12 000 patients qui font confiance à MediRDV pour gérer <br /> leur santé simplement, depuis Dakar ou n'importe où au Sénégal.</p>
+            <p>Rejoignez plus de 12 000 patients qui font confiance à MediRV pour gérer <br /> leur santé simplement, depuis Dakar ou n'importe où au Sénégal.</p>
         </div>
         <div className="flex flex-col gap-4 md:flex-row items-center justify-center">
             <LinkBtn icon={<Calendar/>} name="Prendre rendez-vous gratuitement" url="/doctors" key={'rendez-vous'} style="bg-[#E07B39]"/>

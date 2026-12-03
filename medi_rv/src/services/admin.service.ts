@@ -1,6 +1,8 @@
 import { api } from "./api";
 import type {
   AdminUser,
+  AdminCreateUserPayload,
+  AdminCreatedUser,
   AdminUserListParams,
   AdminUserListResponse,
   AdminDashboardStats,
@@ -14,6 +16,11 @@ async function getUsers(
   const response = await api.get<AdminUserListResponse>("/admin/users", {
     params,
   });
+  return response.data;
+}
+
+async function createUser(payload: AdminCreateUserPayload): Promise<AdminCreatedUser> {
+  const response = await api.post<AdminCreatedUser>("/admin/users", payload);
   return response.data;
 }
 
@@ -78,6 +85,7 @@ async function reopenDoctorApplication(
 }
 
 export const adminService = {
+  createUser,
   getUsers,
   updateUserStatus,
   getDashboardStats,

@@ -28,7 +28,7 @@ function getLoginErrorMessage(error: unknown): string {
     return "Trop de tentatives. Veuillez patienter avant de réessayer.";
   }
   if (error.status === null) {
-    return "Impossible de joindre le serveur MediRDV. Vérifiez votre connexion.";
+    return "Impossible de joindre le serveur MediRV. Vérifiez votre connexion.";
   }
   if (error.status >= 500) {
     return "Le service est temporairement indisponible. Veuillez réessayer plus tard.";
