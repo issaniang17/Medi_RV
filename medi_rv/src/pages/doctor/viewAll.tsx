@@ -1,6 +1,4 @@
-import { toast } from "sonner";
 import WelcomeCard from "../../components/patients/welcomeCard";
-import type { DoctorRegister } from "../../types/doctor";
 import {
   Activity,
   ArrowRight,
@@ -16,8 +14,10 @@ import DoctorRvCard from "../../components/doctor/acceptedRvCard";
 import { useState } from "react";
 import type { rvDetail } from "../../types/rvDetail";
 import DetailOneRv from "../../components/detailOneRv";
+import { useAuth } from "../../context/useAuth";
 
 const ViewAll = () => {
+  const { user } = useAuth();
   const [viewDetailRv, setViewDetailRv] = useState(false);
   const [rvDoctor, setRvDoctor] = useState(patientRV);
   const [styleStatus, setStyleStatus] = useState<{
@@ -49,12 +49,6 @@ const ViewAll = () => {
       rvDoctor.length) *
     100;
 
-  if (!localStorage.getItem("Doctor")) {
-    return toast.error("Impossible de recuperer tes infos");
-  }
-  const drInfo: DoctorRegister = JSON.parse(
-    localStorage.getItem("Doctor") ?? "",
-  );
   const handleView = () => {
     setViewDetailRv(!viewDetailRv);
     if (!viewDetailRv) {
@@ -93,12 +87,16 @@ const ViewAll = () => {
     setOneRv(updateStatus);
     setRvDoctor(rvDoctor.map((prev) => (prev.id === id ? updateStatus : prev)));
   };
+  if (!user || user.role !== "doctor") {
+    return null;
+  }
+
   return (
     <div className="flex flex-col justify-center gap-5 space-y-8   relative">
       <div className="w-[95%] mx-auto text-white">
         <WelcomeCard
           bgColor="bg-linear-to-br from-[#0D2E35] to-[#133D42] leading-relaxed"
-          name={`Dr ${drInfo.lastName}`}
+          name={`Dr ${user.firstName} ${user.lastName}`}
           url="/doctor/dashboard/availabilities/"
           urlIcon={Clock}
           urlName="Gérer mes disponibilités"
