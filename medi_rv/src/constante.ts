@@ -34,7 +34,7 @@ import { FaFacebookF, FaLinkedinIn } from "react-icons/fa";
 import { BsInstagram, BsTwitter } from "react-icons/bs";
 import type { navPatient } from "./types/patientNav";
 import type { rvDetail } from "./types/rvDetail";
-import type { cardAdminProps } from "./types/cardAdmin"; 
+import type { cardAdminProps } from "./types/cardAdmin";
 
 export const navbar: navbarItems[] = [
   {
@@ -270,6 +270,11 @@ export const patientNavigation: navPatient[] = [
     name: "Mon profil",
     url: "/auth/me/profil",
   },
+  {
+    icon: ShieldCheck,
+    name: "Mot de passe",
+    url: "/auth/me/account/password",
+  },
 ];
 
 export const patientRV: rvDetail[] = [
@@ -369,6 +374,11 @@ export const doctorNav: navPatient[] = [
     name: "Mes services",
     url: "/doctor/dashboard/services",
   },
+  {
+    icon: ShieldCheck,
+    name: "Mot de passe",
+    url: "/account/password",
+  },
 ];
 
 export const filtreDoctorNav: { url: string; name: string }[] = [
@@ -400,6 +410,11 @@ export const adminNav: navPatient[] = [
     icon: UserCog,
     name: "Paramétre",
     url: "/admin/setting",
+  },
+  {
+    icon: ShieldCheck,
+    name: "Mot de passe",
+    url: "/account/password",
   },
 ];
 export const adminRapidAction: {

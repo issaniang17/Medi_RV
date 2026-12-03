@@ -1,7 +1,8 @@
 import axios, { type InternalAxiosRequestConfig } from "axios";
 
 export const AUTH_TOKEN_STORAGE_KEY = "medirdv.accessToken";
-export const AUTH_SESSION_INVALIDATED_EVENT = "medirdv:auth-session-invalidated";
+export const AUTH_SESSION_INVALIDATED_EVENT =
+  "medirdv:auth-session-invalidated";
 
 const defaultApiUrl = "http://localhost:3000/api/v1";
 
@@ -22,7 +23,7 @@ export class ApiError extends Error {
 }
 
 export const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || defaultApiUrl,
+  baseURL: import.meta.env.API_URL || defaultApiUrl,
   headers: {
     "Content-Type": "application/json",
   },
@@ -30,9 +31,14 @@ export const api = axios.create({
 
 let invalidationEventDispatched = false;
 
-function isLoginOrRegistrationRequest(url?: string): boolean {
+function isUnauthenticatedAuthRequest(url?: string): boolean {
   const path = url?.split("?")[0]?.replace(/\/+$/, "") ?? "";
-  return path.endsWith("/auth/login") || path.endsWith("/auth/register");
+  return [
+    "/auth/login",
+    "/auth/register",
+    "/auth/forgot-password",
+    "/auth/reset-password",
+  ].some((authPath) => path.endsWith(authPath));
 }
 
 function getSessionStorage(): Storage | undefined {
@@ -46,7 +52,7 @@ function hasAuthorizationHeader(
 }
 
 api.interceptors.request.use((config) => {
-  if (!isLoginOrRegistrationRequest(config.url)) {
+  if (!isUnauthenticatedAuthRequest(config.url)) {
     const token = getSessionStorage()?.getItem(AUTH_TOKEN_STORAGE_KEY);
     if (token) {
       config.headers.set("Authorization", `Bearer ${token}`);
@@ -77,7 +83,7 @@ export function toApiError(error: unknown): ApiError {
     return new ApiError(
       responseMessage(error.response?.data) ??
         error.message ??
-          "La requête a échoué.",
+        "La requête a échoué.",
       error.response?.status ?? null,
       error.code ?? null,
     );
@@ -94,7 +100,7 @@ api.interceptors.response.use(
     if (
       axios.isAxiosError(error) &&
       error.response?.status === 401 &&
-      !isLoginOrRegistrationRequest(error.config?.url) &&
+      !isUnauthenticatedAuthRequest(error.config?.url) &&
       hasAuthorizationHeader(error.config)
     ) {
       getSessionStorage()?.removeItem(AUTH_TOKEN_STORAGE_KEY);

@@ -35,6 +35,34 @@ export interface AdminUser {
   createdAt: string;
 }
 
+export interface AdminCreateUserPayload {
+  firstName: string;
+  lastName: string;
+  email: string;
+  password: string;
+  phone: string;
+  role: UserRole;
+  gender?: "male" | "female";
+  specialty?: string;
+  professionalNumber?: string;
+  address?: string;
+  city?: string;
+  establishmentName?: string;
+}
+
+export interface AdminCreatedUser extends AdminUser {
+  gender: "male" | "female" | null;
+  doctorProfile: {
+    id: string;
+    specialty: string;
+    professionalNumber: string;
+    address: string;
+    city: string;
+    establishmentName: string;
+    status: "pending" | "approved" | "rejected";
+  } | null;
+}
+
 export interface AdminUserListParams {
   page: number;
   limit: number;
