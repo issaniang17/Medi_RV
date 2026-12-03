@@ -1,10 +1,11 @@
-import { Heart, LogOut, Menu, X } from "lucide-react";
-import { Link, NavLink, Outlet } from "react-router-dom";
+import { Heart, Menu, X } from "lucide-react";
+import { NavLink, Outlet } from "react-router-dom";
 import { useState } from "react";
 import { doctorNav } from "../../constante";
 import InitialName from "../../components/initialName";
 import type { DoctorRegister } from "../../types/doctor";
 import { toast } from "sonner";
+import LogoutButton from "../../components/auth/LogoutButton";
 
 const DoctorDashboard = () => {
   const [viewSidebar, setViewSidebar] = useState(false);
@@ -101,9 +102,7 @@ const DoctorDashboard = () => {
                 <p className="font-light text-sm ">{profil.speciality} {profil.city}</p>
               </div>
             </div>
-            <Link to={"/auth/login"}>
-              <LogOut />
-            </Link>
+            <LogoutButton />
           </div>
         </div>
         <div

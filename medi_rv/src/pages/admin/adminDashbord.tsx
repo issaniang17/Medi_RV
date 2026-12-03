@@ -1,9 +1,10 @@
-import { Heart, LogOut, Menu, X } from "lucide-react";
-import { Link, NavLink, Outlet } from "react-router-dom";
+import { Heart, Menu, X } from "lucide-react";
+import { NavLink, Outlet } from "react-router-dom";
 import { useState } from "react";
 import type { registerProps } from "../../components/forms/register";
 import InitialName from "../../components/initialName";
 import { adminNav } from "../../constante";
+import LogoutButton from "../../components/auth/LogoutButton";
 
 
 const AdminDashboard = () => {
@@ -93,9 +94,7 @@ const AdminDashboard = () => {
                 <p className="font-light text-sm ">{profil.email}</p>
               </div>
             </div>
-            <Link to={"/auth/login"}>
-              <LogOut />
-            </Link>
+            <LogoutButton />
           </div>
         </div>
         <div

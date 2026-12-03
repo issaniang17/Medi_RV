@@ -62,7 +62,7 @@ const Disponibility = () => {
     const heure = update.availability?.filter((item) => item.id === dispoId);
     const newDate = { ...update, availability: heure };
     setOneCreneau(newDate);
-    handleViewAddCard();
+    handleViewCard();
   };
   return (
     <div className="flex flex-col gap-5">

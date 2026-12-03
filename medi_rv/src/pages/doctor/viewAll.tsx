@@ -158,7 +158,7 @@ const ViewAll = () => {
             <span className={statStyle}>{consultations}</span>
           </h2>
           <Link
-            to="/doctor/appointments/"
+            to="/doctor/dashboard/appointments/"
             className="flex items-center gap-1 text-[#0B6B78]"
           >
             Voir tous <ArrowRight size={15} />
