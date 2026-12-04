@@ -392,11 +392,7 @@ export const adminNav: navPatient[] = [
     name: "Paramétre",
     url: "/admin/setting",
   },
-  {
-    icon: ShieldCheck,
-    name: "Mot de passe",
-    url: "/account/password",
-  },
+ 
 ];
 export const adminRapidAction: {
   url: string;

@@ -372,7 +372,7 @@ const AllUsers = () => {
                 return (
                   <tr
                     key={account.id}
-                    className="grid grid-cols-5 gap-3 py-4 rounded-t-2xl w-300 md:w-full"
+                    className="grid grid-cols-5 gap-3 py-4 rounded-t-2xl w-300 md:w-full px-4"
                   >
                     <td className="flex items-center gap-2 justify-center">
                       <InitialName

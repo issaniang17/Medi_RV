@@ -112,7 +112,7 @@ function AccountMenu({ user }: { user: AuthenticatedUser }) {
           role="menu"
           aria-label="Menu du compte"
           onKeyDown={handleMenuKeyDown}
-          className="absolute right-0 top-full z-110 mt-2 min-w-44 overflow-hidden rounded-xl border border-gray-100 bg-white p-1.5 text-sm text-gray-800 shadow-lg"
+          className="absolute left-0 md:right-0 top-full z-110 mt-2 min-w-44 overflow-hidden rounded-xl border border-gray-100 bg-white p-1.5 text-sm text-gray-800 shadow-lg"
         >
           <NavLink
             ref={profileRef}
